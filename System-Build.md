@@ -11,3 +11,10 @@ Manual partitions of seagate
 * /boot 1GB
 * /swap 32GB - anticipating RAM increase to 32GB
 * / remainder
+### Software
+Standard install after setting up the partitions
+### Fiddling
+`sudo apt install net-tools`
+`sudo apt install xrdp
+ sudo apt install xrsudo systemctl status xrdp
+ sudo systemctl status xrdp`
