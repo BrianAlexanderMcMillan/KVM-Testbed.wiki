@@ -47,7 +47,7 @@ sudo ufw allow from 127.0.0.1 to any port 3389
 sudo ufw allow from 192.168.100.0/24 to any port 22
 ```
 Check it worked
-'''
+```
 sudo ufw status verbose
 Status: active
 Logging: on (low)
@@ -60,4 +60,4 @@ To                         Action      From
 22                         ALLOW IN    192.168.100.0/24          
 3350                       ALLOW IN    127.0.0.1                 
 3389                       ALLOW IN    127.0.0.1 
-'''
+```
