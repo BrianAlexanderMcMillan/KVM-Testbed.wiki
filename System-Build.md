@@ -98,12 +98,13 @@ sudo mdadm --create --verbose /dev/md0 --level=1 --raid-devices=2 /dev/sdb /dev/
 cat /proc/mdstat
 ```
 Get the array configuration and add it to `/etc/mdadm/mdadm.conf` to ensure it fires up at boot time.
-'''
+```
+
 sudo mdadm --detail --scan --verbose 
 ARRAY /dev/md0 level=raid1 num-devices=2 metadata=1.2 name=dido:0 UUID=5f88849a:45aa603b:c0c9554b:81fa98c3
    devices=/dev/sdb,/dev/sdc
 
-'''
+```
 Add a filesystem
 ```
 sudo mkfs.ext4 /dev/md0
