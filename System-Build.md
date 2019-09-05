@@ -38,10 +38,26 @@ sudo /etc/init.d/xrdp restart
 Install ssh server
 `sudo apt install openssh-server`
 
-firewall rules
-RDP
-`sudo ufw allow from 192.168.100.0/24 to any port 3389`
-`sudo ufw allow from 127.0.0.1 to any port 3350`
-`sudo ufw allow from 127.0.0.1 to any port 3389`
-SSH
-`sudo ufw allow from 192.168.100.0/24 to any port 22`
+Firewall rules
+Allow RDP & SSH from the LAN
+```
+sudo ufw allow from 192.168.100.0/24 to any port 3389
+sudo ufw allow from 127.0.0.1 to any port 3350
+sudo ufw allow from 127.0.0.1 to any port 3389
+sudo ufw allow from 192.168.100.0/24 to any port 22
+```
+Check it worked
+'''
+sudo ufw status verbose
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+3389                       ALLOW IN    192.168.100.0/24          
+22                         ALLOW IN    192.168.100.0/24          
+3350                       ALLOW IN    127.0.0.1                 
+3389                       ALLOW IN    127.0.0.1 
+'''
