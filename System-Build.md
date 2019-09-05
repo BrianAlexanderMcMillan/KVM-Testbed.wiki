@@ -122,11 +122,15 @@ Writing superblocks and filesystem accounting information: done
 
 ```
 Create a mount point 
+
 `sudo mkdir /kvmroot`
+
 ...and then add to /etc/fstab and mount
+
 `/dev/md0 /kvmroot/ ext4 defaults 1 2`
 
-'''
+```
+
 sudo mount -a
 df -h
 Filesystem      Size  Used Avail Use% Mounted on
@@ -135,4 +139,5 @@ tmpfs           747M  2.0M  745M   1% /run
 /dev/sda6       886G  5.3G  836G   1% /
 /dev/sda1       945M  113M  768M  13% /boot
 /dev/md0        916G   77M  870G   1% /kvmroot
+
 ```
