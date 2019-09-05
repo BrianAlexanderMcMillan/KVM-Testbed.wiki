@@ -97,3 +97,42 @@ sudo apt-get install mdadm
 sudo mdadm --create --verbose /dev/md0 --level=1 --raid-devices=2 /dev/sdb /dev/sdc
 cat /proc/mdstat
 ```
+Get the array configuration and add it to `/etc/mdadm/mdadm.conf` to ensure it fires up at boot time.
+'''
+sudo mdadm --detail --scan --verbose 
+ARRAY /dev/md0 level=raid1 num-devices=2 metadata=1.2 name=dido:0 UUID=5f88849a:45aa603b:c0c9554b:81fa98c3
+   devices=/dev/sdb,/dev/sdc
+
+'''
+Add a filesystem
+```
+sudo mkfs.ext4 /dev/md0
+mke2fs 1.44.1 (24-Mar-2018)
+Creating filesystem with 244157616 4k blocks and 61046784 inodes
+Filesystem UUID: 7a200661-599c-404c-9140-323a905fe8c0
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
+	4096000, 7962624, 11239424, 20480000, 23887872, 71663616, 78675968, 
+	102400000, 214990848
+
+Allocating group tables: done                            
+Writing inode tables: done                            
+Creating journal (262144 blocks): done
+Writing superblocks and filesystem accounting information: done     
+
+```
+Create a mount point 
+`sudo mkdir /kvmroot`
+...and then add to /etc/fstab and mount
+`/dev/md0 /kvmroot/ ext4 defaults 1 2`
+
+'''
+sudo mount -a
+df -h
+Filesystem      Size  Used Avail Use% Mounted on
+udev            3.6G     0  3.6G   0% /dev
+tmpfs           747M  2.0M  745M   1% /run
+/dev/sda6       886G  5.3G  836G   1% /
+/dev/sda1       945M  113M  768M  13% /boot
+/dev/md0        916G   77M  870G   1% /kvmroot
+```
