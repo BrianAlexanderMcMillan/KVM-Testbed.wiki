@@ -13,8 +13,32 @@ Manual partitions of seagate
 * / remainder
 ### Software
 Standard install after setting up the partitions
-### Fiddling
+### Addtional software
+XRDP - real stinker as many of the dependencies are not included in 18.04 as expected.
+
 `sudo apt install net-tools`
-`sudo apt install xrdp
- sudo apt install xrsudo systemctl status xrdp
- sudo systemctl status xrdp`
+`sudo apt install xrdp`
+`sudo apt install xrsudo systemctl status xrdp`
+`sudo systemctl status xrdp`
+`sudo nano /etc/xrdp/xrdp.ini`
+add 'exec startxfce4' at the end of the file
+`sudo apt install xfce4 xfce4-goodies xorg dbus-x11 x11-xserver-utils`
+`sudo apt install xfce4-terminal
+`sudo sed -i.bak '/fi/a #xrdp multiple users configuration \n xfce-session \n' /etc/xrdp/startwm.sh
+`sudo apt-get install xorgxrdp`
+`sudo apt-get install xserver-xorg-core`
+`sudo apt-get install xorg-video-abi-23`
+`sudo apt-get install xorgxrdp`
+`sudo apt-get install xserver-xorg-input-all`
+`sudo /etc/init.d/xrdp restart`
+
+Install ssh server
+`sudo apt install openssh-server`
+
+firewall rules
+RDP
+`sudo ufw allow from 192.168.100.0/24 to any port 3389`
+`sudo ufw allow from 127.0.0.1 to any port 3350`
+`sudo ufw allow from 127.0.0.1 to any port 3389`
+SSH
+`sudo ufw allow from 192.168.100.0/24 to any port 22`
