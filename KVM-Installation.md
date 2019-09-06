@@ -40,3 +40,20 @@ Sep 05 15:59:14 dido dnsmasq[10672]: read /var/lib/libvirt/dnsmasq/default.addnh
 Sep 05 15:59:14 dido dnsmasq-dhcp[10672]: read /var/lib/libvirt/dnsmasq/default.hostsfile
 
 ```
+
+Edit `/etc/netplan/01-netcfg.yaml` to add a bridge. In my case I've fixed the IP at the DHCP server.
+
+```
+
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp3s0:
+      dhcp4: no
+
+  bridges:
+    br0:
+      interfaces: [enp3s0]
+      dhcp4: yes
+```
