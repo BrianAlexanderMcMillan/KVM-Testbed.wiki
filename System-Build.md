@@ -25,11 +25,12 @@ sudo apt install xrdp
 sudo sed -i.bak '/fi/a #xrdp multiple users configuration \n xfce-session \n' /etc/xrdp/startwm.sh
 sudo nano /etc/xrdp/xrdp.ini
 ```
-add 'exec startxfce4' at the end of the file
+Add 'exec startxfce4' at the end of the file, restart, and check that it is running.
 
 ```
-sudo systemctl status xrdp
 sudo /etc/init.d/xrdp restart
+sudo systemctl status xrdp
+
 ```
 
 Firewall rules
