@@ -5,38 +5,32 @@ Detail on how the infrastructure has been constructed.
 * 1off Seagate 1TB
 * 2off WD 1TB 7200
 ## Operating System
-Ubuntu desktop 18.04
+Ubuntu server 18.04
 ### Partitions
 Manual partitions of seagate
 * /boot 1GB
 * /swap 32GB - anticipating RAM increase to 32GB
 * / remainder
 ### Software
-Standard install after setting up the partitions
-### Addtional software
+Standard install after setting up the partitions and selecting SSH-SERVER as the only additional s/w to install.
+### Additional software
 XRDP - real stinker as many of the dependencies are not included in 18.04 as expected.
 
 ```
-sudo apt install net-tools
+
+
+sudo apt install xfce4 xfce4-goodies xorg dbus-x11 x11-xserver-utils
+sudo apt-get install xorgxrdp
 sudo apt install xrdp
-sudo apt install xrsudo systemctl status xrdp
-sudo systemctl status xrdp
+sudo sed -i.bak '/fi/a #xrdp multiple users configuration \n xfce-session \n' /etc/xrdp/startwm.sh
 sudo nano /etc/xrdp/xrdp.ini
 ```
 add 'exec startxfce4' at the end of the file
+
 ```
-sudo apt install xfce4 xfce4-goodies xorg dbus-x11 x11-xserver-utils
-sudo apt install xfce4-terminal
-sudo sed -i.bak '/fi/a #xrdp multiple users configuration \n xfce-session \n' /etc/xrdp/startwm.sh
-sudo apt-get install xorgxrdp
-sudo apt-get install xserver-xorg-core
-sudo apt-get install xorg-video-abi-23
-sudo apt-get install xorgxrdp
-sudo apt-get install xserver-xorg-input-all
+sudo systemctl status xrdp
 sudo /etc/init.d/xrdp restart
 ```
-Install ssh server
-`sudo apt install openssh-server`
 
 Firewall rules
 Allow RDP & SSH from the LAN
