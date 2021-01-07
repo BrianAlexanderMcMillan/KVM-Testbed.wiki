@@ -1,10 +1,9 @@
-# Command Line
-Update the packages
+## Command Line
+Update the packages  
+`$ sudo apt update `
 
-'$ sudo apt update '
-
-Upgrade the packages
+Upgrade the packages  
 `$ sudo apt upgrade` 
 
-To upgrade to a new release 
+To upgrade to a new release  
 `$ sudo do-release-upgrade -d`
