@@ -137,3 +137,7 @@ tmpfs           747M  2.0M  745M   1% /run
 /dev/md0        916G   77M  870G   1% /kvmroot
 
 ```
+
+Add GUI performance manager
+
+` $ sudo apt-get install gnome-system-monitor`
