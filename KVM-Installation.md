@@ -50,6 +50,11 @@ Sep 05 15:59:14 dido dnsmasq[10672]: read /var/lib/libvirt/dnsmasq/default.addnh
 Sep 05 15:59:14 dido dnsmasq-dhcp[10672]: read /var/lib/libvirt/dnsmasq/default.hostsfile
 
 ```
+To be able to create and manage virtual machines, you’ll need to add your user to the “libvirt” and “kvm” groups. To do that, enter:
+```
+$ sudo usermod -aG libvirt $USER
+$ sudo usermod -aG kvm $USER
+```
 
 Edit `/etc/netplan/01-netcfg.yaml` to add a bridge. In my case I've fixed the IP at the DHCP server.
 
