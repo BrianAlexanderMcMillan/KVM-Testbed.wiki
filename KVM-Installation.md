@@ -14,8 +14,18 @@ KVM acceleration can be used
 ```
 Install KVM and then check that it is running after the install
 ```
-sudo apt install qemu qemu-kvm libvirt-bin  bridge-utils  virt-manager
-service libvirtd status
+$ sudo apt install qemu-kvm libvirt-daemon-system libvirt-clients bridge-utils virtinst virt-manager
+```
+* qemu-kvm - software that provides hardware emulation for the KVM hypervisor.
+* libvirt-daemon-system - configuration files to run the libvirt daemon as a system service.
+* libvirt-clients - software for managing virtualization platforms.
+* bridge-utils - a set of command-line tools for configuring ethernet bridges.
+* virtinst - a set of command-line tools for creating virtual machines.
+* virt-manager - an easy-to-use GUI interface and supporting command-line utilities for managing virtual machines through libvirt.
+
+Once the packages are installed, the libvirt daemon will start automatically. You can verify it by typing:
+```
+$ service libvirtd status
 ● libvirtd.service - Virtualization daemon
    Loaded: loaded (/lib/systemd/system/libvirtd.service; enabled; vendor preset: enabled)
    Active: active (running) since Thu 2019-09-05 15:59:08 BST; 58s ago
