@@ -9,13 +9,14 @@ Ubuntu server 20.04
 
 Take all the defaults sda for the system disk, sdb and sdc identified as part of existing RAID array. The install correctly created  `/etc/mdadm/mdadm.conf` with the details. 
 
-```
+
 Create a mount point 
 
-`sudo mkdir /kvmroot`
+`$ sudo mkdir /kvmroot`
 
 ...and then add to /etc/fstab and mount
 
 `/dev/md0 /kvmroot/ ext4 defaults 1 2`
 
-```
+`$ sudo mount -a`
+
